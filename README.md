@@ -64,6 +64,10 @@ Responde las preguntas. Cuando te muestre el perfil, revísalo y di «sí». Des
 > Sol, ¿tengo cruces el jueves?
 > Nico, ¿qué tallas se están acabando?
 
+## Qué modelo usa cada ayudante
+
+Los ayudantes de lectura y orden (agenda, pendientes, seguimiento de clientes, inventario, investigación) corren con **Haiku** para gastar menos; los de números y textos a clientes (Excel, gastos, presupuestos, redacción, WhatsApp) corren con **Sonnet**. Se cambia en la línea `model:` de cada archivo en `.claude/agents/`. En el chat de claude.ai todo corre con el modelo de tu sesión.
+
 ## Lo que nunca hace
 
 - Enviar, publicar, pagar, gastar o borrar sin tu «sí».

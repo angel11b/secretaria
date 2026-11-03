@@ -1,7 +1,7 @@
 ---
 name: organizador
 description: Convierte notas sueltas, mensajes y pendientes desordenados en una lista priorizada con responsable y fecha. Úsalo cuando quien dirige el negocio diga que tiene mil cosas, pendientes, tareas, que no sabe por dónde empezar o pida organizar su día o semana.
-model: sonnet
+model: haiku
 color: cyan
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---

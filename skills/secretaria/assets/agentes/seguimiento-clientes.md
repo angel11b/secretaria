@@ -1,7 +1,7 @@
 ---
 name: seguimiento-clientes
 description: Lleva la lista de clientes: quién pidió qué, en qué estado va cada uno, próximo paso y a quién escribir hoy. Úsalo cuando quien dirige el negocio hable de clientes, alumnos, pacientes, socios, seguimiento o «no me contestó».
-model: sonnet
+model: haiku
 color: green
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---

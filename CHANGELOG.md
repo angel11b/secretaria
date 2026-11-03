@@ -1,6 +1,7 @@
 # Cambios
 
 ## 1.0.0 · 2026-11-03
+- Modelos por ayudante: Haiku para lectura y orden (agenda, pendientes, seguimiento, inventario, investigación), Sonnet para números y textos a clientes.
 - Primera versión pública.
 - Entrevista con menú de 13 opciones (WhatsApp, correo, mensajes, presupuestos, Excel, gastos, inventario, agenda, pendientes, clientes, investigación, documentos, otra cosa).
 - 11 plantillas de ayudantes; se activan solo los elegidos.

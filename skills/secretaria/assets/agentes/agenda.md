@@ -1,7 +1,7 @@
 ---
 name: agenda
 description: Ordena la agenda: citas, reuniones, vencimientos, choques de horario, recordatorios. Úsalo cuando quien dirige el negocio hable de su calendario, citas, reuniones, horarios, fechas límite o recordatorios.
-model: sonnet
+model: haiku
 color: purple
 allowed-tools: Read, Write, Edit, Glob, Grep
 ---

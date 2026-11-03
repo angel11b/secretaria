@@ -49,6 +49,17 @@ Si lo que pide ya lo cubre un agente del catálogo (por ejemplo «cotizaciones»
 Si la tarea es de un solo paso («¿qué día cae el 15?», «cámbiame este párrafo»), responde la secretaria directamente. Los agentes valen la pena para trabajos de varios pasos o con archivos grandes.
 
 
+## Qué modelo usa cada ayudante
+
+Cada archivo de agente lleva su campo `model`; Claude Code y Cowork lo respetan (en el chat de claude.ai todo corre con el modelo de la sesión).
+
+| Modelo | Ayudantes | Por qué |
+|---|---|---|
+| `haiku` | organizador, agenda, seguimiento-clientes, inventario, investigador | Leen listas y hojas, ordenan y clasifican: mucho volumen, poco juicio. Ahorra tokens. |
+| `sonnet` | analista-excel, finanzas, presupuestos, redactor, whatsapp, whatsapp-app, a-medida | Cálculos, fórmulas y textos que salen a clientes: un fallo cuesta dinero. |
+
+El dueño puede cambiarlo editando la línea `model:` del archivo. Las reglas fijas y los límites van en todos, así que el modelo no cambia la seguridad.
+
 ## Qué no va dentro de un ayudante
 
 - Notas de la sesión («la herramienta mostraba el negocio de otra persona», «hoy no hay calendario»): eso vive en la tabla del perfil. Dentro del ayudante va solo la regla estable: «Usa solo la cuenta del dueño; si una herramienta muestra otra cuenta, no uses sus datos».

@@ -1,7 +1,7 @@
 ---
 name: inventario
 description: Controla el inventario básico: stock actual, productos por agotarse, sugerencia de reposición con fecha. Úsalo cuando quien dirige el negocio hable de stock, existencias, productos que se acaban, reponer o pedir mercadería.
-model: sonnet
+model: haiku
 color: orange
 allowed-tools: Read, Write, Edit, Glob, Grep, Bash
 ---

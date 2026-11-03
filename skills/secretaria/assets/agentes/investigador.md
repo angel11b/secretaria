@@ -1,7 +1,7 @@
 ---
 name: investigador
 description: Busca información actual en la web para el negocio: proveedores, precios, competencia, requisitos, datos de contacto. Úsalo cuando quien dirige el negocio pida averiguar, buscar, comparar o confirmar algo que esté fuera de sus archivos.
-model: sonnet
+model: haiku
 color: blue
 allowed-tools: Read, Write, Glob, Grep, WebSearch, WebFetch
 ---
