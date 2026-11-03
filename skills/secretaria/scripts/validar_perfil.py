@@ -15,9 +15,9 @@ AQUI = Path(__file__).resolve().parent
 REGLAS = AQUI.parent / "reference" / "reglas-fijas.md"
 
 OBLIGATORIAS = [
-    "negocio", "rubro", "tamano", "pais", "moneda", "idioma",
-    "dueno", "horario",
-    "opciones_elegidas", "tarea_1", "tarea_a_medida", "caso_de_prueba",
+    "negocio", "rubro", "tamano", "pais", "moneda", "impuesto", "lista_de_precios", "idioma",
+    "dueno",
+    "opciones_elegidas", "tarea_1", "tarea_a_medida", "nombre_a_medida", "caso_de_prueba",
     "whatsapp", "hojas_de_calculo", "correo", "calendario", "pendientes_y_documentos",
     "nombre_secretaria", "formalidad", "tratamiento", "autonomia", "agentes",
 ]
@@ -29,6 +29,11 @@ PERMITIDOS = {
 AGENTES = {
     "whatsapp", "redactor", "presupuestos", "analista-excel", "finanzas", "inventario",
     "agenda", "organizador", "seguimiento-clientes", "investigador", "a-medida",
+}
+OPCION_AGENTE = {
+    "1": "whatsapp", "2": "redactor", "3": "redactor", "4": "presupuestos", "5": "analista-excel",
+    "6": "finanzas", "7": "inventario", "8": "agenda", "9": "organizador",
+    "10": "seguimiento-clientes", "11": "investigador", "12": "redactor", "13": "a-medida",
 }
 VOSEO = re.compile(r"\b(vos|tenés|querés|podés|sabés|hacé|mirá|fijate|decime)\b", re.I)
 ARMAR = re.compile(r"\barm(a|ar|amos|ame|ó|ado|ando)\b", re.I)
@@ -70,6 +75,20 @@ def main(ruta):
             errores.append(f"agente desconocido «{a}»; catálogo: {sorted(AGENTES)}")
     if "a-medida" in ag and claves.get("tarea_a_medida", "ninguna").lower() == "ninguna":
         errores.append("hay agente a-medida pero «tarea_a_medida» dice ninguna")
+    if "a-medida" in ag and claves.get("nombre_a_medida", "ninguno").lower() == "ninguno":
+        errores.append("hay agente a-medida pero falta «nombre_a_medida» (kebab-case)")
+
+    opciones = [o.strip() for o in claves.get("opciones_elegidas", "").split(",") if o.strip()]
+    for o in opciones:
+        if o not in OPCION_AGENTE:
+            errores.append(f"opción «{o}» no existe en el menú (1–13)")
+        elif OPCION_AGENTE[o] not in ag:
+            errores.append(f"la opción {o} necesita el agente «{OPCION_AGENTE[o]}» en «agentes»")
+    for a in ag:
+        if a in AGENTES and a not in {OPCION_AGENTE[o] for o in opciones if o in OPCION_AGENTE}:
+            errores.append(f"el agente «{a}» no corresponde a ninguna opción elegida")
+    if any(o in opciones for o in ("8", "10")) and claves.get("horario", "por confirmar").lower() in ("", "por confirmar"):
+        errores.append("marcó agenda (8) o seguimiento (10): hace falta el horario")
 
     if "{{" in texto:
         errores.append("quedan marcadores {{...}} sin reemplazar")
@@ -92,6 +111,10 @@ def main(ruta):
         avisos.append("hay voseo en el perfil; usa español latino neutro")
     if ARMAR.search(texto):
         avisos.append("aparece el verbo «armar»; usa construye / prepara / planea")
+    if claves.get("impuesto", "").lower().startswith("por confirmar") and not any(o in opciones for o in ("4", "6")):
+        avisos.append("«impuesto» dice por confirmar pero no eligió 4 ni 6: escribe «no aplica» y no se lo menciones al dueño")
+    if claves.get("horario", "").lower().startswith("por confirmar") and not any(o in opciones for o in ("8", "10")):
+        avisos.append("«horario» dice por confirmar pero no eligió 8 ni 10: escribe «no aplica» y no se lo menciones al dueño")
     sin_reglas = re.sub(r"## Reglas fijas.*", "", texto, flags=re.S).lower()
     if "por confirmar" in sin_reglas:
         n = sin_reglas.count("por confirmar")

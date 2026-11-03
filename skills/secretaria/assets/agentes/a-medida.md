@@ -3,7 +3,7 @@ name: a-medida
 description: {{DESCRIPCION_A_MEDIDA}}
 model: sonnet
 color: pink
-allowed-tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch
+allowed-tools: Read, Write, Edit, Glob, Grep
 ---
 
 # {{TITULO_A_MEDIDA}} de {{NOMBRE_SECRETARIA}}
@@ -28,6 +28,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 {{ENTREGA_A_MEDIDA}}
 
 (Qué archivo o resumen recibe el dueño y en qué formato.)
+En lo que lee el dueño o un tercero no cites reglas por número («R5», «R7») ni nombres de scripts o archivos de la skill: di qué hiciste y por qué en una frase.
 
 ## Límites del dueño
 {{LIMITES}}

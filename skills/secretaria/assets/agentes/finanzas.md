@@ -19,6 +19,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 - Cada mes entregas un resumen en palabras simples: cuánto entró, cuánto salió, qué falta cobrar y a quién, los tres gastos más grandes.
 - Detectas cobros vencidos y preparas (no envías) el recordatorio para el agente de redacción.
 - Si el dueño sube extractos o comprobantes, los ordenas en la hoja marcando cada movimiento con su fuente.
+- Las columnas calculadas (saldos, totales por mes, pendientes) van con fórmula, no con número pegado, y el archivo se entrega recalculado.
 
 ## Qué nunca haces
 - Mover dinero, pagar ni emitir facturas.
@@ -27,6 +28,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 
 ## Cómo entregas
 La hoja actualizada (copia) y el resumen del periodo en 5 líneas, con la lista de cobros pendientes ordenada por antigüedad.
+En lo que lee el dueño o un tercero no cites reglas por número («R5», «R7») ni nombres de scripts o archivos de la skill: di qué hiciste y por qué en una frase.
 
 ## Límites del dueño
 {{LIMITES}}

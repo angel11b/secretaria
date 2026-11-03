@@ -47,4 +47,4 @@ Nunca prometas lectura de mensajes sin haber verificado que el receptor escribe 
 
 ## Cómo se registra en el perfil
 
-En la tabla «Conectores y herramientas»: `WhatsApp | Conectado | API, número +XX… elegido` o `WhatsApp | Falta | receptor de mensajes (opcional)` o `WhatsApp | Sin conector | app normal, mensajes para copiar`.
+En la tabla «Conectores y herramientas»: `WhatsApp | Conectado | API, número +XX… elegido` o `WhatsApp | Falta | conectar WhatsApp de empresa (botón o Configuración → Conectores); receptor de mensajes opcional` o `WhatsApp | Con archivos | app normal: mensajes para copiar y pegar`.

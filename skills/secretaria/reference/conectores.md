@@ -18,13 +18,16 @@ Antes de proponer nada, revisa qué herramientas hay en la sesión y construye l
 
 Para detectar, busca en la lista de herramientas por palabras de la categoría («sheets», «calendar», «mail», «drive», «notion», «search»). Si la sesión carga herramientas bajo demanda, usa `ToolSearch` con esas palabras.
 
+Anota en la celda «Detalle» de cada fila «Falta» **qué buscaste** («busqué herramientas de calendario: no hay ninguna») y, si existe una con otra cuenta, usa «Conectado (otra cuenta)». Así el dueño y quien revise saben que se miró, no se supuso.
+
 Archivos locales (Excel, CSV, PDF, Word) **no necesitan conector**: se trabajan directamente con las herramientas de archivo. Dilo, porque muchos dueños creen que necesitan conectar algo para empezar.
 
 ## 2. Cuando falta algo
 
 Orden de búsqueda, de más seguro a menos seguro:
 
-1. **Registro de conectores del propio producto.** Usa `SearchMcpRegistry` con 2–3 palabras de la categoría y el nombre de la herramienta que el dueño dijo, y luego `SuggestConnectors` para que aparezca el botón de conectar. Es lo preferido porque la autorización la hace el dueño en pantalla.
+1. **Registro de conectores del propio producto.** Usa `SearchMcpRegistry` con 2–3 palabras de la categoría y el nombre de la herramienta que el dueño dijo, y luego `SuggestConnectors` para que aparezca el botón de conectar. Es lo preferido porque la autorización la hace el dueño en pantalla. Si esas herramientas no existen en la sesión o no encuentran la herramienta, no digas «cuando esté disponible»: dale la ruta en palabras: «En Claude entra a Configuración → Conectores, busca "Google Calendar", pulsa Conectar y autoriza con tu cuenta; cuando lo hagas me avisas y lo pruebo en solo lectura». Mientras tanto ofrece la ruta con archivos.
+   Si la herramienta existe pero con la cuenta de otra persona (la hoja de otro negocio), la fila es «Conectado (otra cuenta): falta conectar la del dueño», no «Falta» a secas.
 2. **Servidor MCP publicado en GitHub.** Si el registro no tiene la herramienta, busca en la web («mcp server <herramienta> github»). Antes de proponerlo revisa y muestra al dueño: quién lo mantiene, licencia, fecha del último cambio, qué permisos pide y si está oficialmente publicado por la empresa de esa herramienta. Prefiere los oficiales. Descarta los abandonados (sin cambios en más de un año) o que pidan permisos que la tarea no necesita.
 3. **Puente de automatización** (si el dueño ya usa uno), para herramientas sin conector directo.
 4. **Sin conexión.** Funciona igual con archivos: el dueño exporta o sube el archivo y la secretaria trabaja sobre la copia.
@@ -55,4 +58,10 @@ Pide siempre el permiso más pequeño que sirva para la tarea. Para la mayoría 
 
 ## 5. Registro en el perfil
 
-Cada categoría queda en la tabla «Conectores y herramientas» del perfil con su estado: `Conectado`, `Falta` (con lo que haría falta) o `No se usará`. En el mensaje final, nombra las herramientas conectadas bajo el título «Conectores y herramientas», para que el dueño vea con qué trabaja su secretaria.
+Cada categoría **de una opción marcada** queda en la tabla «Conectores y herramientas» del perfil con uno de cuatro estados, sin mezclarlos:
+- `Conectado`: hay conector y funciona (se probó).
+- `Con archivos`: no necesita conector; el dueño sube o pega el archivo y se trabaja sobre copia (Excel local, WhatsApp app normal, correo pegado).
+- `Falta`: hace falta conectar; la celda «Detalle» dice qué y cómo (botón o ruta en la app).
+- `No se usará`: solo para lo que el dueño excluyó con palabras («no toques el correo»).
+
+Las categorías que simplemente no marcó no van en la tabla ni en el mensaje final. Nunca escribas «Conectado … sin conector»: eso es `Con archivos`.

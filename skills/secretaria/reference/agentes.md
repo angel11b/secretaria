@@ -37,9 +37,10 @@ Los agentes nacen con herramientas mínimas (leer, escribir archivos, buscar). N
 ## Agente a medida («Otra cosa: cuéntame»)
 
 1. Pide al dueño una frase de qué necesita y un ejemplo real de la última semana.
-2. Con eso rellena `a-medida.md`: nombre corto en kebab-case (por ejemplo `control-de-citas-medicas`), descripción de cuándo se activa, «Qué hace» en 3–5 líneas y «Qué nunca hace» en 2–3 líneas (piensa qué daño podría causar si se equivoca).
-3. Muestra el agente al dueño antes de guardarlo. Ajusta con lo que diga.
-4. Agrégalo a `agentes:` del perfil y ejecuta `generar_agentes.py`.
+2. Escribe en el perfil `tarea_a_medida:` (la frase) y `nombre_a_medida:` (kebab-case, por ejemplo `control-semestral-pacientes`). El script nombra el archivo `secretaria-<nombre_a_medida>.md` y pone ese nombre en `name:`, así dos ayudantes a medida no se pisan.
+3. Tras generar, edita el archivo: descripción de cuándo se activa, «Qué hace» en 3–5 líneas y «Qué nunca hace» en 2–3 líneas (piensa qué daño causaría equivocarse). Borra el texto guía entre paréntesis; el script avisa si queda.
+4. Herramientas: nace con las mínimas (leer, escribir, buscar en archivos). Si la tarea necesita cálculo (`Bash`) o buscar en la web, agrégalo y dilo al dueño al mostrárselo; con datos delicados (salud, finanzas) no agregues web.
+5. Muestra el ayudante al dueño antes de usarlo. Ajusta con lo que diga.
 
 Si lo que pide ya lo cubre un agente del catálogo (por ejemplo «cotizaciones» es `presupuestos`), usa ese y dilo.
 

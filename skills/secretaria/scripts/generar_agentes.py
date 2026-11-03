@@ -58,6 +58,7 @@ def main():
 
     limites = seccion(texto, "Límites del dueño") or "- ninguno por ahora"
     tarea_medida = c.get("tarea_a_medida", "ninguna")
+    nombre_medida = c.get("nombre_a_medida", "ninguno").strip()
     valores = {
         "NOMBRE_SECRETARIA": c.get("nombre_secretaria", "Secretaria"),
         "NEGOCIO": c.get("negocio", "el negocio"),
@@ -65,16 +66,20 @@ def main():
         "PAIS": c.get("pais", ""),
         "MONEDA": c.get("moneda", ""),
         "DUENO": c.get("dueno", "el dueño"),
-        "HORARIO": c.get("horario", "horario de oficina"),
+        "HORARIO": (lambda h: "no indicado (no hace falta para sus tareas)" if h.lower().startswith(("no aplica", "por confirmar")) else h)(c.get("horario", "horario de oficina")),
         "TRATAMIENTO": "usted" if c.get("tratamiento") == "usted" else "tú",
-        "FORMALIDAD": c.get("formalidad", "profesional"),
+        "FORMALIDAD": {"cercana": "cercano y cálido", "profesional": "profesional y breve",
+                       "formal": "formal", "directa": "directo, sin rodeos"}.get(
+                           c.get("formalidad", "profesional"), "profesional y breve"),
+        "IMPUESTO": c.get("impuesto", "por confirmar"),
+        "LISTA_PRECIOS": c.get("lista_de_precios", "ninguna"),
         "AUTONOMIA": c.get("autonomia", "solo-prepara"),
         "HERRAMIENTAS": herramientas(c),
         "LIMITES": limites,
         "REGLAS_FIJAS": bloque_reglas(),
         "TAREA_A_MEDIDA": tarea_medida,
-        "TITULO_A_MEDIDA": "Tarea a medida",
-        "DESCRIPCION_A_MEDIDA": f"Agente a medida para: {tarea_medida}. Úsalo cuando el dueño pida eso o algo parecido.",
+        "TITULO_A_MEDIDA": nombre_medida.replace("-", " ").capitalize() if nombre_medida != "ninguno" else "Tarea a medida",
+        "DESCRIPCION_A_MEDIDA": f"Agente a medida para: {tarea_medida.rstrip('. ')}. Úsalo cuando el dueño pida eso o algo parecido.",
         "NUNCA_A_MEDIDA": "- Lo que pueda enviar, pagar, borrar o afectar a terceros sin permiso del dueño.",
         "ENTREGA_A_MEDIDA": "Resumen corto + archivo si corresponde, diciendo qué quedó por confirmar.",
     }
@@ -90,7 +95,13 @@ def main():
         for k, v in valores.items():
             contenido = contenido.replace("{{" + k + "}}", v)
         pendientes = re.findall(r"\{\{([A-Z_]+)\}\}", contenido)
-        destino = salida / f"secretaria-{ag}.md"
+        nombre_archivo = ag
+        if ag == "a-medida" and nombre_medida != "ninguno":
+            nombre_archivo = nombre_medida
+            contenido = contenido.replace("name: a-medida", f"name: {nombre_medida}", 1)
+        if "(Rellena" in contenido or "(2–3 líneas" in contenido or "(Qué archivo" in contenido:
+            pendientes.append("TEXTO-GUIA")
+        destino = salida / f"secretaria-{nombre_archivo}.md"
         destino.write_text(contenido, encoding="utf-8")
         generados.append((destino, pendientes))
 
@@ -99,7 +110,7 @@ def main():
     for f in faltantes:
         print(f"ERROR   no existe plantilla para «{f}» en {PLANTILLAS}")
     if "a-medida" in agentes:
-        print("\nNOTA    secretaria-a-medida.md tiene texto guía entre paréntesis: edítalo con lo que el dueño describió y muéstraselo antes de usarlo.")
+        print(f"\nNOTA    secretaria-{nombre_medida if nombre_medida != 'ninguno' else 'a-medida'}.md tiene texto guía entre paréntesis: edítalo con lo que el dueño describió y muéstraselo antes de usarlo.")
     return 1 if faltantes else 0
 
 

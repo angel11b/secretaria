@@ -11,15 +11,18 @@ Valores permitidos:
 - `formalidad`: `cercana` | `profesional` | `formal` | `directa`
 - `tratamiento`: `tu` | `usted`
 - `agentes`: lista separada por comas de `whatsapp`, `redactor`, `presupuestos`, `analista-excel`, `finanzas`, `inventario`, `agenda`, `organizador`, `seguimiento-clientes`, `investigador`, `a-medida`
-- `opciones_elegidas`: números del menú de la pregunta 1 separados por comas (por ejemplo `1, 4, 5`)
+- `opciones_elegidas`: números del menú de la pregunta 1 separados por comas (por ejemplo `1, 4, 5`); cada opción debe tener su agente en `agentes` y viceversa (el validador lo comprueba)
 - `tarea_a_medida`: texto libre, solo si eligió «Otra cosa»; si no, `ninguna`
+- `nombre_a_medida`: nombre corto en kebab-case del ayudante a medida (por ejemplo `control-semestral-pacientes`); si no hay, `ninguno`
+- `horario`: obligatorio solo si eligió 8 o 10; si no, escribe `no aplica` sin preguntarlo (no es un dato pendiente: no hace falta)
+- Estados de la tabla de conectores: `Conectado` (hay conector y se probó) | `Con archivos` (sin conector, el dueño sube o pega el archivo) | `Falta` (hay que conectar; se dice cómo) | `No se usará` (solo lo que el dueño excluyó con palabras). Las categorías que no marcó no van en la tabla.
 
 ---
 
 ````markdown
 # Perfil del negocio
 
-> Creado el {{FECHA}} · Revisado por el dueño: sí
+> Creado el {{FECHA}} · Revisado por el dueño: {{pendiente | sí (fecha)}}
 
 ## Negocio
 - negocio: {{nombre del negocio}}
@@ -27,6 +30,8 @@ Valores permitidos:
 - tamano: {{solo yo | equipo pequeño | equipo mediano o grande}}
 - pais: {{país}}
 - moneda: {{moneda y símbolo}}
+- impuesto: {{nombre, tasa y si los precios lo incluyen: "IGV 18 %, precios con IGV incluido" | "IVA 19 %, se agrega aparte" | por confirmar | "no aplica" si no eligió presupuestos (4) ni gastos (6)}}
+- lista_de_precios: {{archivo u hoja con los precios | "ninguna, los precios los da el dueño en cada pedido" | "no aplica" si no eligió presupuestos (4)}}
 - idioma: {{español | otro}}
 - web_o_redes: {{enlaces o "ninguna"}}
 
@@ -40,6 +45,7 @@ Valores permitidos:
 - tarea_2: {{...}}
 - tarea_3: {{...}}
 - tarea_a_medida: {{texto de "Otra cosa" | ninguna}}
+- nombre_a_medida: {{kebab-case | ninguno}}
 - caso_de_prueba: {{el caso real contado en la entrevista}}
 
 ## Herramientas (solo las que corresponden a las opciones elegidas)
@@ -47,7 +53,7 @@ Valores permitidos:
 - hojas_de_calculo: {{Excel | Google Sheets | ambos | ninguna | no aplica}}
 - correo: {{Gmail | Outlook | otro | no tocar | no aplica}}
 - calendario: {{Google Calendar | Outlook | otro | ninguno | no aplica}}
-- pendientes_y_documentos: {{Notion | Drive | carpetas | otro | no aplica}}
+- pendientes_y_documentos: {{Excel | Google Sheets | Notion | Drive | carpetas | papel o WhatsApp | otro | no aplica}}
 
 ## Secretaria
 - nombre_secretaria: {{nombre}}
@@ -61,7 +67,7 @@ Valores permitidos:
 ## Conectores y herramientas
 | Categoría | Estado | Detalle |
 |---|---|---|
-| {{categoría}} | {{Conectado / Falta / No se usará}} | {{qué herramienta o qué falta}} |
+| {{categoría de una opción marcada}} | {{Conectado / Con archivos / Falta / No se usará}} | {{qué herramienta, o qué falta y cómo conectarla}} |
 
 ## Límites del dueño
 - {{cosas que nunca debe hacer, o "ninguno por ahora"}}
@@ -75,6 +81,8 @@ Secretaria configurada con la herramienta de Angel · Adsmastery
 
 ## Notas
 
+- Lo que ve el dueño es la versión legible (SKILL.md paso 4.4); las claves `agentes`, `autonomia`, `tratamiento`, `formalidad`, `opciones_elegidas`, `nombre_a_medida` son para los scripts y no se le leen tal cual.
+- Una misma herramienta va en una sola clave: si la hoja de clientes es la misma que la de pendientes, ponla en una y en la otra escribe «la misma hoja».
 - `caso_de_prueba` se usa en la fase de prueba (paso 5 de `SKILL.md`). Si el dueño no contó uno, pídelo antes de dar el perfil por cerrado.
 - Si algo no se sabe, escribe `por confirmar`. Los campos vacíos o con `{{...}}` sin reemplazar hacen fallar `validar_perfil.py`.
 - La fila de la tabla se repite por categoría (hojas de cálculo, correo, calendario, documentos, tareas, investigación).

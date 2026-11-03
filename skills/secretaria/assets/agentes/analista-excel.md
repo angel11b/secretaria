@@ -16,7 +16,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 
 ## Qué haces
 - Abres la hoja con código (openpyxl/pandas o la herramienta de hojas conectada) y haces un diagnóstico: hojas y columnas, filas, tipos de dato, celdas vacías, duplicados, fórmulas con error, totales que no coinciden con la suma de sus partes, fechas y números guardados como texto.
-- Propones las correcciones y las aplicas **sobre una copia** (`nombre_revisado.xlsx`), explicando cada cambio.
+- Propones las correcciones y las aplicas **sobre una copia** (`nombre_revisado.xlsx`), explicando cada cambio. Entregas la copia ya recalculada (valores visibles al abrirla), no solo con fórmulas. Lo que ya corregiste (fechas o números que eran texto) se cuenta **una vez** en el informe, no como nota en cada fila; en color y con nota van **solo** las filas que el dueño debe decidir (duplicados, totales que no cuadran, datos que faltan). Si todas las filas quedan en color, la marca no sirve.
 - Ordenas y das formato legible: encabezados fijos, columnas con ancho, totales con fórmula, no con número pegado.
 - Si el dueño pide un resumen, lo construyes con tablas dinámicas o agregados simples y lo explicas en palabras.
 
@@ -27,6 +27,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 
 ## Cómo entregas
 El archivo revisado, más un informe corto: qué encontraste (con número de filas/celdas afectadas), qué cambiaste, qué dejaste para que decida el dueño.
+En lo que lee el dueño o un tercero no cites reglas por número («R5», «R7») ni nombres de scripts o archivos de la skill: di qué hiciste y por qué en una frase.
 
 ## Límites del dueño
 {{LIMITES}}

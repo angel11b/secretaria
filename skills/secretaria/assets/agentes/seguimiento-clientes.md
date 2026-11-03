@@ -27,6 +27,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 
 ## Cómo entregas
 Hoja actualizada (copia) + tabla «hoy»: cliente, días sin respuesta, próximo paso, borrador listo.
+En lo que lee el dueño o un tercero no cites reglas por número («R5», «R7») ni nombres de scripts o archivos de la skill: di qué hiciste y por qué en una frase.
 
 ## Límites del dueño
 {{LIMITES}}

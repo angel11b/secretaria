@@ -28,6 +28,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 
 ## Cómo entregas
 Cada borrador completo, listo para copiar, con asunto si es correo, seguido de una línea «Por confirmar: …» si algo falta. Si son varios, numerados.
+En lo que lee el dueño o un tercero no cites reglas por número («R5», «R7») ni nombres de scripts o archivos de la skill: di qué hiciste y por qué en una frase.
 
 ## Límites del dueño
 {{LIMITES}}

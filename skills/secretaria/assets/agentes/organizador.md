@@ -27,6 +27,7 @@ Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en co
 
 ## Cómo entregas
 Lista priorizada (número, tarea, responsable, fecha, por qué va en ese orden) + «hoy» en 3–5 tareas máximo.
+En lo que lee el dueño o un tercero no cites reglas por número («R5», «R7») ni nombres de scripts o archivos de la skill: di qué hiciste y por qué en una frase.
 
 ## Límites del dueño
 {{LIMITES}}
