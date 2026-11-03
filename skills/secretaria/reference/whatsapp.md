@@ -11,6 +11,8 @@ Se lee solo si el dueño marcó la opción 1. Explica qué puede hacer la secret
 
 Si no sabe cuál usa: si nunca pasó por Meta for Developers ni tiene «plantillas de mensaje» aprobadas, es la app normal.
 
+**App normal:** el ayudante de WhatsApp se genera sin herramientas de la API y siempre en modo «solo prepara». Al dueño: «Con la app normal no puedo enviar; yo dejo el mensaje listo y tú lo envías». Nunca prometas envío ni recordatorios automáticos por este camino.
+
 ## Qué puede hacer con el MCP (camino API)
 
 Herramientas en orden de uso. Las primeras tres son de solo lectura.

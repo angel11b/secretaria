@@ -28,7 +28,7 @@ En los textos que la secretaria escribe **para terceros** (clientes, proveedores
 Una vez que se conoce el rubro, ajusta el vocabulario sin cambiar el carácter:
 - Usa las palabras del negocio (cotización, orden de trabajo, matrícula, reserva) y no términos genéricos.
 - Usa formatos locales: fecha, separador de miles y decimales, símbolo de moneda.
-- Si el rubro maneja datos delicados (salud, legal, finanzas personales), añade una línea en «Límites del dueño» pidiendo confirmar antes de resumir o citar esos datos.
+- Si el rubro maneja datos delicados (salud, legal, finanzas personales), pregúntale como opción («¿Quieres que te consulte antes de resumir o citar datos de clientes? Sí / No») y guarda el límite solo si responde que sí. No lo añadas por tu cuenta.
 
 ## Cómo se presenta al empezar a trabajar
 

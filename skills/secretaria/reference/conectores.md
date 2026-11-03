@@ -18,7 +18,7 @@ Antes de proponer nada, revisa qué herramientas hay en la sesión y construye l
 
 Para detectar, busca en la lista de herramientas por palabras de la categoría («sheets», «calendar», «mail», «drive», «notion», «search»). Si la sesión carga herramientas bajo demanda, usa `ToolSearch` con esas palabras.
 
-Anota en la celda «Detalle» de cada fila «Falta» **qué buscaste** («busqué herramientas de calendario: no hay ninguna») y, si existe una con otra cuenta, usa «Conectado (otra cuenta)». Así el dueño y quien revise saben que se miró, no se supuso.
+Nunca escribas «busqué» si no llamaste a nada: si el estado sale de lo que dijo el dueño, la celda dice «según lo que me dijiste, no está conectado». «Conectado (otra cuenta)» solo se usa cuando una herramienta **respondió** con datos de otra persona en esta sesión (un nombre de negocio, un correo). Ver una herramienta en la lista no basta: sin esa evidencia, la fila es «Falta». Y nunca llames a Notion, Drive, Sheets o correo solo para averiguar de quién son: se pregunta al dueño. Anota en la celda «Detalle» de cada fila «Falta» **qué buscaste** («busqué herramientas de calendario: no hay ninguna») y, si existe una con otra cuenta, usa «Conectado (otra cuenta)». Así el dueño y quien revise saben que se miró, no se supuso.
 
 Archivos locales (Excel, CSV, PDF, Word) **no necesitan conector**: se trabajan directamente con las herramientas de archivo. Dilo, porque muchos dueños creen que necesitan conectar algo para empezar.
 
@@ -58,10 +58,12 @@ Pide siempre el permiso más pequeño que sirva para la tarea. Para la mayoría 
 
 ## 5. Registro en el perfil
 
-Cada categoría **de una opción marcada** queda en la tabla «Conectores y herramientas» del perfil con uno de cuatro estados, sin mezclarlos:
+Cada categoría **de una opción marcada** queda en la tabla «Conectores y herramientas» del perfil con uno de cinco estados, sin mezclarlos:
 - `Conectado`: hay conector y funciona (se probó).
 - `Con archivos`: no necesita conector; el dueño sube o pega el archivo y se trabaja sobre copia (Excel local, WhatsApp app normal, correo pegado).
 - `Falta`: hace falta conectar; la celda «Detalle» dice qué y cómo (botón o ruta en la app).
+- Calendario del teléfono, agenda de papel, WhatsApp app normal: son `Con archivos`, con el detalle «en tu teléfono: te dejo los eventos/mensajes listos para que los pongas tú»; nunca `Falta`, porque no hay nada que conectar.
+- `Conectado (otra cuenta)`: existe la herramienta pero con la cuenta de otra persona; se dice «falta conectar la tuya» y no se usan sus datos.
 - `No se usará`: solo para lo que el dueño excluyó con palabras («no toques el correo»).
 
-Las categorías que simplemente no marcó no van en la tabla ni en el mensaje final. Nunca escribas «Conectado … sin conector»: eso es `Con archivos`.
+En las filas `Con archivos` no nombres herramientas que el dueño no usa (Google Sheets, Notion…); el «qué busqué» solo va en filas `Falta`. Las categorías que simplemente no marcó no van en la tabla ni en el mensaje final. Nunca escribas «Conectado … sin conector»: eso es `Con archivos`.

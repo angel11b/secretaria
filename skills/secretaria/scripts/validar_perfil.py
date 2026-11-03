@@ -87,8 +87,11 @@ def main(ruta):
     for a in ag:
         if a in AGENTES and a not in {OPCION_AGENTE[o] for o in opciones if o in OPCION_AGENTE}:
             errores.append(f"el agente «{a}» no corresponde a ninguna opción elegida")
-    if any(o in opciones for o in ("8", "10")) and claves.get("horario", "por confirmar").lower() in ("", "por confirmar"):
-        errores.append("marcó agenda (8) o seguimiento (10): hace falta el horario")
+    if any(o in opciones for o in ("8", "10")) and not claves.get("horario", "").strip():
+        errores.append("marcó agenda (8) o seguimiento (10): falta la clave «horario» (puede ser «por confirmar»)")
+
+    if claves.get("whatsapp", "").lower().startswith(("app", "con archivos")) and claves.get("autonomia") == "prepara-y-envia-rutina":
+        errores.append("WhatsApp con app normal no puede enviar: «autonomia» debe ser solo-prepara")
 
     if "{{" in texto:
         errores.append("quedan marcadores {{...}} sin reemplazar")
@@ -111,10 +114,20 @@ def main(ruta):
         avisos.append("hay voseo en el perfil; usa español latino neutro")
     if ARMAR.search(texto):
         avisos.append("aparece el verbo «armar»; usa construye / prepara / planea")
+    if any(o in opciones for o in ("1", "2", "3", "10", "12")) and not claves.get("trato_con_clientes"):
+        avisos.append("eligió 1, 3 o 10 pero falta «trato_con_clientes» (tu | usted)")
+    if any(o in opciones for o in ("1", "2", "3", "10", "12")) and not claves.get("firma_mensajes"):
+        avisos.append("eligió 1, 3 o 10 pero falta «firma_mensajes»")
+    if claves.get("ganancia", "").lower().startswith("por confirmar"):
+        avisos.append("«ganancia» por confirmar: pregunta «¿Cómo calculas tu precio?» (tiene la opción precios fijos); no debe quedar pendiente")
+    if "4" in opciones and not claves.get("ganancia"):
+        avisos.append("eligió presupuestos (4) pero falta «ganancia» (costo + X % | X % del precio | por confirmar)")
+    if "7" in opciones and not claves.get("criterio_de_reposicion"):
+        avisos.append("eligió inventario (7) pero falta «criterio_de_reposicion»")
     if claves.get("impuesto", "").lower().startswith("por confirmar") and not any(o in opciones for o in ("4", "6")):
         avisos.append("«impuesto» dice por confirmar pero no eligió 4 ni 6: escribe «no aplica» y no se lo menciones al dueño")
-    if claves.get("horario", "").lower().startswith("por confirmar") and not any(o in opciones for o in ("8", "10")):
-        avisos.append("«horario» dice por confirmar pero no eligió 8 ni 10: escribe «no aplica» y no se lo menciones al dueño")
+    if claves.get("horario", "").lower().startswith("por confirmar") and not any(o in opciones for o in ("1", "3", "8", "10")):
+        avisos.append("«horario» dice por confirmar pero no eligió 1, 3, 8 ni 10: escribe «no aplica» y no se lo menciones al dueño")
     sin_reglas = re.sub(r"## Reglas fijas.*", "", texto, flags=re.S).lower()
     if "por confirmar" in sin_reglas:
         n = sin_reglas.count("por confirmar")

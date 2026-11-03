@@ -47,3 +47,14 @@ Si lo que pide ya lo cubre un agente del catálogo (por ejemplo «cotizaciones»
 ## Cuándo no usar un agente
 
 Si la tarea es de un solo paso («¿qué día cae el 15?», «cámbiame este párrafo»), responde la secretaria directamente. Los agentes valen la pena para trabajos de varios pasos o con archivos grandes.
+
+
+## Qué no va dentro de un ayudante
+
+- Notas de la sesión («la herramienta mostraba el negocio de otra persona», «hoy no hay calendario»): eso vive en la tabla del perfil. Dentro del ayudante va solo la regla estable: «Usa solo la cuenta del dueño; si una herramienta muestra otra cuenta, no uses sus datos».
+- Herramientas que ese ayudante no usa (el de inventario no necesita WhatsApp).
+- Funciones que el dueño no marcó (correo, documentos, borradores a clientes, resumen semanal): el generador las quita; no las vuelvas a escribir a mano.
+
+## Personalización obligatoria
+
+Después de generar, edita en cada ayudante la sección «Qué haces»: dos viñetas propias del rubro, tomadas del `caso_de_prueba` y del `impuesto`. Un ayudante que solo cambia el nombre del negocio no está listo. Al presentar un ayudante a medida al dueño usa cuatro líneas: para qué sirve, qué te entrego, qué nunca hace, qué necesito de ti.

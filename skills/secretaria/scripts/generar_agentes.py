@@ -27,21 +27,97 @@ def seccion(texto, titulo):
     return m.group(1).strip() if m else ""
 
 
+def adaptar_dueno(texto, genero):
+    """Convierte «quien dirige el negocio» / «el dueño» a la forma correcta según el género."""
+    g = genero.lower()
+    if g == "hombre":
+        rep = [("de quien dirige el negocio", "del dueño"), ("a quien dirige el negocio", "al dueño"),
+               ("Quien dirige el negocio", "El dueño"), ("quien dirige el negocio", "el dueño")]
+    elif g == "mujer":
+        rep = [("de quien dirige el negocio", "de la dueña"), ("a quien dirige el negocio", "a la dueña"),
+               ("Quien dirige el negocio", "La dueña"), ("quien dirige el negocio", "la dueña"),
+               ("del dueño", "de la dueña"), ("al dueño", "a la dueña"),
+               ("El dueño", "La dueña"), ("el dueño", "la dueña")]
+    else:
+        rep = [("del dueño", "de quien dirige el negocio"), ("al dueño", "a quien dirige el negocio"),
+               ("El dueño", "Quien dirige el negocio"), ("el dueño", "quien dirige el negocio")]
+    for x, y in rep:
+        texto = re.sub(r"(?<![\wáéíóúñ])" + re.escape(x) + r"(?![\wáéíóúñ])", y, texto)
+    return texto
+
+
 def bloque_reglas():
     t = REGLAS.read_text(encoding="utf-8")
     m = re.search(r"<!-- INICIO-REGLAS -->\n(.*?)<!-- FIN-REGLAS -->", t, re.S)
     return m.group(1).strip()
 
 
-def herramientas(c):
+USA = {"whatsapp": ["whatsapp"], "redactor": ["correo", "whatsapp"], "presupuestos": ["hojas_de_calculo"],
+       "analista-excel": ["hojas_de_calculo"], "finanzas": ["hojas_de_calculo"], "inventario": ["hojas_de_calculo"],
+       "agenda": ["calendario"], "organizador": ["pendientes_y_documentos", "hojas_de_calculo"],
+       "seguimiento-clientes": ["hojas_de_calculo", "whatsapp"], "investigador": []}
+
+
+def herramientas(c, agente=None):
     partes = []
     for k, etiqueta in [("whatsapp", "WhatsApp"), ("hojas_de_calculo", "hojas de cálculo"),
                         ("correo", "correo"), ("calendario", "calendario"),
                         ("pendientes_y_documentos", "pendientes y documentos")]:
+        if agente in USA and k not in USA[agente]:
+            continue
         v = c.get(k, "")
+        if k == "whatsapp" and v.lower().startswith(("api", "whatsapp de empresa")):
+            v = "WhatsApp de empresa con conexión especial"
         if v and v.lower() not in ("no aplica", "ninguna", "ninguno", "no tocar"):
             partes.append(f"{etiqueta}: {v}")
     return "; ".join(partes) or "solo archivos que suba el dueño"
+
+
+def estado_conector(texto, palabra):
+    """Estado (2.ª columna) de la fila de la tabla de conectores que nombra `palabra`."""
+    for linea in texto.splitlines():
+        if linea.startswith("|") and palabra in linea.lower():
+            celdas = [x.strip() for x in linea.strip("|").split("|")]
+            if len(celdas) >= 2 and celdas[1].lower() not in ("estado", "---"):
+                return celdas[1].lower()
+    return ""
+
+
+def condiciones(c, texto, autonomia, limites):
+    opts = {int(x) for x in re.findall(r"\d+", c.get("opciones_elegidas", ""))}
+    sin_escribir = bool(re.search(r"no (le |les )?(escrib|contact|mand|env|respond)", limites.lower()))
+    rubro = c.get("rubro", "").lower()
+    cond = {
+        "correo": 2 in opts,
+        "mensajes": 3 in opts,
+        "borradores": 3 in opts and not sin_escribir,
+        "docs": 12 in opts,
+        "ventas": bool({4, 6} & opts) and bool(re.search(r"cotiz|venta|vend|presupuest|pedido", (c.get("caso_de_prueba", "") + " " + c.get("rubro", "")).lower())),
+        "cal_conectado": estado_conector(texto, "calendario").startswith("conectado") and "otra cuenta" not in estado_conector(texto, "calendario"),
+        "agenda_interno": autonomia == "prepara-y-agenda-interno",
+        "docs_sin_legal": 12 in opts and not bool(re.search(r"abogad|legal|jur[ií]dic|notar", rubro)),
+        "impuesto_pendiente": c.get("impuesto", "por confirmar").lower().startswith("por confirmar"),
+        "ganancia": bool(re.search(r"\d+\s*%|costo|ganancia|margen", c.get("ganancia", "") + " " + c.get("margen", ""))),
+        "es_contador": bool(re.search(r"contad|contabil|tribut", rubro)),
+        "legal": bool(re.search(r"abogad|legal|jur[ií]dic|notar", rubro)),
+        "sin_escribir": sin_escribir,
+    }
+    return cond
+
+
+def filtrar_lineas(contenido, cond):
+    """Quita las líneas marcadas {?cond} o {?!cond} cuya condición no se cumple."""
+    salida = []
+    for linea in contenido.split("\n"):
+        m = re.match(r"^(\s*(?:- )?)\{\?(!?)([a-z_]+)\}\s*(.*)$", linea)
+        if not m:
+            salida.append(linea); continue
+        pref, neg, nombre, resto = m.groups()
+        ok = cond.get(nombre, False)
+        if neg: ok = not ok
+        if ok:
+            salida.append(pref + resto)
+    return "\n".join(salida)
 
 
 def main():
@@ -56,7 +132,7 @@ def main():
     if not agentes:
         print("El perfil no tiene agentes en «agentes:»"); return 1
 
-    limites = seccion(texto, "Límites del dueño") or "- ninguno por ahora"
+    limites = seccion(texto, "Límites de quien dirige el negocio") or seccion(texto, "Límites del dueño") or seccion(texto, "Límites de la dueña") or "- ninguno por ahora"
     tarea_medida = c.get("tarea_a_medida", "ninguna")
     nombre_medida = c.get("nombre_a_medida", "ninguno").strip()
     valores = {
@@ -66,17 +142,24 @@ def main():
         "PAIS": c.get("pais", ""),
         "MONEDA": c.get("moneda", ""),
         "DUENO": c.get("dueno", "el dueño"),
+        "EL_DUENO_MAY": {"mujer": "La dueña", "hombre": "El dueño"}.get(c.get("genero", "").lower(), "Quien dirige el negocio"),
+        "EL_DUENO": {"mujer": "la dueña", "hombre": "el dueño"}.get(c.get("genero", "").lower(), "quien dirige el negocio"),
         "HORARIO": (lambda h: "no indicado (no hace falta para sus tareas)" if h.lower().startswith(("no aplica", "por confirmar")) else h)(c.get("horario", "horario de oficina")),
+        "FRASE_HORARIO": "" if c.get("horario", "no aplica").lower().startswith(("no aplica", "por confirmar")) else f" Su horario es {c.get('horario')}.",
         "TRATAMIENTO": "usted" if c.get("tratamiento") == "usted" else "tú",
         "FORMALIDAD": {"cercana": "cercano y cálido", "profesional": "profesional y breve",
                        "formal": "formal", "directa": "directo, sin rodeos"}.get(
                            c.get("formalidad", "profesional"), "profesional y breve"),
         "IMPUESTO": c.get("impuesto", "por confirmar"),
         "LISTA_PRECIOS": c.get("lista_de_precios", "ninguna"),
-        "AUTONOMIA": c.get("autonomia", "solo-prepara"),
+        "AUTONOMIA": ("solo-prepara" if c.get("autonomia", "solo-prepara") == "prepara-y-envia-rutina" and c.get("whatsapp", "").lower().startswith(("app", "con archivos")) else c.get("autonomia", "solo-prepara")),
         "HERRAMIENTAS": herramientas(c),
         "LIMITES": limites,
-        "REGLAS_FIJAS": bloque_reglas(),
+        "NOTA_DIAS": "" if c.get("dias_sin_respuesta") else " (3 es un valor propuesto; confírmalo con quien dirige el negocio la primera vez)",
+        "DIAS_SIN_RESPUESTA": c.get("dias_sin_respuesta", "3"),
+        "TRATO_CLIENTES": (lambda v: "usted (por defecto; confírmalo en la primera redacción)" if not v or v.lower().startswith("por confirmar") else ("tú" if v.strip().lower() == "tu" else v))(c.get("trato_con_clientes", "")),
+        "FIRMA": (lambda v: "[quien firma]" if not v or v.lower().startswith("por confirmar") else v)(c.get("firma_mensajes", "")),
+        "REGLAS_FIJAS": adaptar_dueno(bloque_reglas(), c.get("genero", "")),
         "TAREA_A_MEDIDA": tarea_medida,
         "TITULO_A_MEDIDA": nombre_medida.replace("-", " ").capitalize() if nombre_medida != "ninguno" else "Tarea a medida",
         "DESCRIPCION_A_MEDIDA": f"Agente a medida para: {tarea_medida.rstrip('. ')}. Úsalo cuando el dueño pida eso o algo parecido.",
@@ -84,21 +167,29 @@ def main():
         "ENTREGA_A_MEDIDA": "Resumen corto + archivo si corresponde, diciendo qué quedó por confirmar.",
     }
 
+    cond = condiciones(c, texto, valores["AUTONOMIA"], limites)
+    cosas = [t for k, t in [("correo", "correos"), ("mensajes", "mensajes a clientes"),
+                            ("docs", "actas, resúmenes, propuestas y contratos simples")] if cond[k]]
+    valores["COSAS_REDACTOR"] = ", ".join(cosas[:-1]) + (" y " if len(cosas) > 1 else "") + cosas[-1] if cosas else "textos"
     salida = Path(a.salida)
     salida.mkdir(parents=True, exist_ok=True)
     generados, faltantes = [], []
     for ag in agentes:
-        src = PLANTILLAS / f"{ag}.md"
+        app_normal = c.get("whatsapp", "").lower().startswith(("app", "con archivos"))
+        src = PLANTILLAS / ("whatsapp-app.md" if ag == "whatsapp" and app_normal else f"{ag}.md")
         if not src.exists():
             faltantes.append(ag); continue
-        contenido = src.read_text(encoding="utf-8")
+        contenido = filtrar_lineas(src.read_text(encoding="utf-8"), cond)
+        valores["HERRAMIENTAS"] = herramientas(c, ag)
         for k, v in valores.items():
             contenido = contenido.replace("{{" + k + "}}", v)
+        contenido = adaptar_dueno(contenido, c.get("genero", ""))
         pendientes = re.findall(r"\{\{([A-Z_]+)\}\}", contenido)
         nombre_archivo = ag
         if ag == "a-medida" and nombre_medida != "ninguno":
             nombre_archivo = nombre_medida
             contenido = contenido.replace("name: a-medida", f"name: {nombre_medida}", 1)
+        contenido = re.sub(r"^name: (?!secretaria-)", "name: secretaria-", contenido, count=1, flags=re.M)
         if "(Rellena" in contenido or "(2–3 líneas" in contenido or "(Qué archivo" in contenido:
             pendientes.append("TEXTO-GUIA")
         destino = salida / f"secretaria-{nombre_archivo}.md"
