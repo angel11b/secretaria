@@ -89,6 +89,15 @@ ejemplos/              una corrida completa real: conversación, perfil, ayudant
 
 Los ayudantes se generan en tu carpeta `.claude/agents/` a partir del perfil aprobado; por eso no vienen sueltos en el plugin.
 
+## ¿Por qué sale una advertencia al instalarla?
+
+Claude avisa con cualquier skill que incluya código. Esta trae dos scripts en `scripts/`:
+
+- `validar_perfil.py` solo **lee** el perfil y dice si falta un dato o si las reglas fijas fueron alteradas.
+- `generar_agentes.py` **lee** el perfil y las plantillas y **escribe** los archivos de ayudantes en `.claude/agents/`.
+
+Ninguno se conecta a internet, borra archivos ni pide claves. Puedes leerlos antes de instalar.
+
 ## Privacidad
 
 Tus datos quedan en tu carpeta de trabajo (`secretaria-config/perfil-negocio.md`). Las claves de tus herramientas las pegas tú en los conectores; la secretaria nunca las escribe ni las repite.
