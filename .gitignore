@@ -1,0 +1,3 @@
+secretaria-config/
+.claude/agents/secretaria-*.md
+__pycache__/

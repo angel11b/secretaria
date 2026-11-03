@@ -1,0 +1,7 @@
+{
+  "name": "adsmastery",
+  "owner": { "name": "Angel · Adsmastery" },
+  "plugins": [
+    { "name": "secretaria", "source": "./", "description": "Secretaria virtual que se adapta a tu negocio" }
+  ]
+}
