@@ -68,4 +68,4 @@ El dueño puede cambiarlo editando la línea `model:` del archivo. Las reglas fi
 
 ## Personalización obligatoria
 
-Después de generar, edita en cada ayudante la sección «Qué haces»: dos viñetas propias del rubro, tomadas del `caso_de_prueba` y del `impuesto`. Un ayudante que solo cambia el nombre del negocio no está listo. Al presentar un ayudante a medida al dueño usa cuatro líneas: para qué sirve, qué te entrego, qué nunca hace, qué necesito de ti.
+El generador escribe al inicio de «Qué haces» viñetas propias del negocio (caso real, impuesto, cómo calcula el precio, criterio de reposición, trato y firma, horario) tomadas del perfil. Léelas: si el caso real menciona algo que el ayudante necesita y no aparece (un proveedor, un producto, una regla del rubro), agrega una viñeta más con las palabras del dueño; no reescribas las que vienen. Un ayudante sin ninguna viñeta del negocio no está listo. Al presentar un ayudante a medida al dueño usa cuatro líneas: para qué sirve, qué te entrego, qué nunca hace, qué necesito de ti.

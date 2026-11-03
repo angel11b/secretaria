@@ -33,6 +33,7 @@ Valores permitidos:
 - impuesto: {{nombre y si los precios lo incluyen, con la tasa solo si el dueño la dijo: "IGV, precios con IGV incluido" | "IGV 18 %, se agrega aparte" | "IVA 19 %, se agrega aparte" | por confirmar | "no aplica" si no eligió presupuestos (4) ni gastos (6)}}
 - ganancia: {{"costo + 30 %" | "30 % del precio de venta" | "no aplica: precios fijos" | por confirmar | "no aplica" si no eligió presupuestos (4)}}
 - criterio_de_reposicion: {{"hasta el mínimo" | "hasta el doble del mínimo" | otro | "no aplica" si no eligió inventario (7)}}
+- partida_fija: {{"mano de obra: S/ …" | "ninguna" | por confirmar | "no aplica" si no eligió presupuestos (4)}}
 - lista_de_precios: {{archivo u hoja con los precios | "ninguna, los precios los da quien dirige el negocio" | "precios fijos por servicio: …" | "no aplica" si no eligió presupuestos (4)}}
 - idioma: {{español | otro}}
 - web_o_redes: {{enlaces o "ninguna"}}

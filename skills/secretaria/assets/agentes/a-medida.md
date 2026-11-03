@@ -15,6 +15,7 @@ Herramientas que usa el negocio: {{HERRAMIENTAS}}.
 Lee `secretaria-config/perfil-negocio.md` antes de empezar si no lo tienes en contexto.
 
 ## Qué haces
+{{VINETAS_NEGOCIO}}
 {{TAREA_A_MEDIDA}}
 
 (Rellena esta sección con 3–5 líneas concretas a partir de lo que quien dirige el negocio describió en «Otra cosa: cuéntame» y su ejemplo real. Verbo + qué + con qué datos + qué entrega.)

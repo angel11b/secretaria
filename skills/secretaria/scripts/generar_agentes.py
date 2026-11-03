@@ -85,14 +85,14 @@ def estado_conector(texto, palabra):
 
 def condiciones(c, texto, autonomia, limites):
     opts = {int(x) for x in re.findall(r"\d+", c.get("opciones_elegidas", ""))}
-    sin_escribir = bool(re.search(r"no (le |les )?(escrib|contact|mand|env|respond)", limites.lower()))
+    sin_escribir = bool(re.search(r"no (se |le |les |me )?(escrib|contact|mand|env|respond)", limites.lower()))
     rubro = c.get("rubro", "").lower()
     cond = {
         "correo": 2 in opts,
         "mensajes": 3 in opts,
         "borradores": 3 in opts and not sin_escribir,
         "docs": 12 in opts,
-        "ventas": bool({4, 6} & opts) and bool(re.search(r"cotiz|venta|vend|presupuest|pedido", (c.get("caso_de_prueba", "") + " " + c.get("rubro", "")).lower())),
+        "ventas": bool(re.search(r"cotiz|venta|vend|presupuest|pedido|monto|honorario|s/|\$", (c.get("caso_de_prueba", "") + " " + c.get("rubro", "") + " " + c.get("hojas_de_calculo", "")).lower())),
         "cal_conectado": estado_conector(texto, "calendario").startswith("conectado") and "otra cuenta" not in estado_conector(texto, "calendario"),
         "agenda_interno": autonomia == "prepara-y-agenda-interno",
         "docs_sin_legal": 12 in opts and not bool(re.search(r"abogad|legal|jur[ií]dic|notar", rubro)),
@@ -118,6 +118,42 @@ def filtrar_lineas(contenido, cond):
         if ok:
             salida.append(pref + resto)
     return "\n".join(salida)
+
+
+def agentes_lista(c):
+    return [x.strip() for x in c.get("agentes", "").split(",") if x.strip()]
+
+
+def vinetas_negocio(c, agente):
+    """Dos o tres viñetas propias del negocio, sacadas del perfil (caso real, impuesto, moneda, límites)."""
+    v = []
+    caso = c.get("caso_de_prueba", "").strip().rstrip(".")
+    tarea1 = c.get("tarea_1", "").lower()
+    rel = {"whatsapp": ("whatsapp", "mensaje"), "whatsapp-app": ("whatsapp", "mensaje"), "redactor": ("correo", "mensaje", "documento", "redact"),
+           "presupuestos": ("presupuesto", "cotiz"), "analista-excel": ("excel", "hoja"), "finanzas": ("gasto", "ingreso", "cobr"),
+           "inventario": ("inventario", "stock", "repuesto"), "agenda": ("agenda", "cita", "recordatorio", "plazo"),
+           "organizador": ("pendiente",), "seguimiento-clientes": ("seguimiento", "cliente", "alumno", "socio", "paciente"), "investigador": ("buscar", "investig")}
+    if caso and (any(k in tarea1 or k in caso.lower() for k in rel.get(agente, ())) or len(agentes_lista(c)) <= 3):
+        v.append(f"- Caso real de este negocio, que marca el nivel de detalle que se espera: «{caso}».")
+    imp = c.get("impuesto", "")
+    if agente in ("finanzas", "analista-excel", "inventario") and imp and imp.lower() not in ("no aplica", "por confirmar"):
+        v.append(f"- Impuesto del negocio: {imp}. Lo aplicas exactamente así, sin cambiarlo.")
+    if agente == "presupuestos":
+        g = c.get("ganancia", "")
+        if g and not g.lower().startswith(("no aplica", "por confirmar")):
+            v.append(f"- Cómo calcula su precio: {g}.")
+        elif g.lower().startswith("no aplica"):
+            v.append("- Tiene precios fijos: no calculas ganancia, usas el precio que da quien dirige el negocio.")
+    if agente == "inventario" and c.get("criterio_de_reposicion", "").lower() not in ("", "no aplica", "por confirmar"):
+        v.append(f"- Criterio de reposición: {c['criterio_de_reposicion']}.")
+    lim = (c.get("_limites", "") or "").lower()
+    if agente in ("redactor", "whatsapp", "whatsapp-app") and not re.search(r"no (se |le |les |me )?(escrib|contact|mand|env|respond)", lim) and c.get("firma_mensajes", "").lower() not in ("", "no aplica", "por confirmar"):
+        trato = c.get("trato_con_clientes", "usted").strip().lower()
+        trato = "tú" if trato == "tu" else trato
+        v.append(f"- Los mensajes a clientes van de {trato} y firmados «{c['firma_mensajes']}».")
+    if agente == "agenda" and c.get("horario", "").lower() not in ("", "no aplica", "por confirmar"):
+        v.append(f"- Horario de trabajo: {c['horario']}. Propones horas solo dentro de ese horario.")
+    return "\n".join(v)
 
 
 def main():
@@ -155,7 +191,7 @@ def main():
         "AUTONOMIA": ("solo-prepara" if c.get("autonomia", "solo-prepara") == "prepara-y-envia-rutina" and c.get("whatsapp", "").lower().startswith(("app", "con archivos")) else c.get("autonomia", "solo-prepara")),
         "HERRAMIENTAS": herramientas(c),
         "LIMITES": limites,
-        "NOTA_DIAS": "" if c.get("dias_sin_respuesta") else " (3 es un valor propuesto; confírmalo con quien dirige el negocio la primera vez)",
+        "NOTA_DIAS": "",
         "DIAS_SIN_RESPUESTA": c.get("dias_sin_respuesta", "3"),
         "TRATO_CLIENTES": (lambda v: "usted (por defecto; confírmalo en la primera redacción)" if not v or v.lower().startswith("por confirmar") else ("tú" if v.strip().lower() == "tu" else v))(c.get("trato_con_clientes", "")),
         "FIRMA": (lambda v: "[quien firma]" if not v or v.lower().startswith("por confirmar") else v)(c.get("firma_mensajes", "")),
@@ -168,6 +204,7 @@ def main():
     }
 
     cond = condiciones(c, texto, valores["AUTONOMIA"], limites)
+    c["_limites"] = limites
     cosas = [t for k, t in [("correo", "correos"), ("mensajes", "mensajes a clientes"),
                             ("docs", "actas, resúmenes, propuestas y contratos simples")] if cond[k]]
     valores["COSAS_REDACTOR"] = ", ".join(cosas[:-1]) + (" y " if len(cosas) > 1 else "") + cosas[-1] if cosas else "textos"
@@ -181,6 +218,7 @@ def main():
             faltantes.append(ag); continue
         contenido = filtrar_lineas(src.read_text(encoding="utf-8"), cond)
         valores["HERRAMIENTAS"] = herramientas(c, ag)
+        valores["VINETAS_NEGOCIO"] = vinetas_negocio(c, ag)
         for k, v in valores.items():
             contenido = contenido.replace("{{" + k + "}}", v)
         contenido = adaptar_dueno(contenido, c.get("genero", ""))
