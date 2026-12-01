@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/angelbenitzz8-ux/secretaria"><img src="https://img.shields.io/github/stars/angelbenitzz8-ux/secretaria?style=flat-square&color=ff4fa3" alt="Estrellas"></a>
+<a href="https://github.com/angel11b/secretaria"><img src="https://img.shields.io/github/stars/angel11b/secretaria?style=flat-square&color=ff4fa3" alt="Estrellas"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue?style=flat-square" alt="Licencia MIT"></a>
 <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-d8ff5a?style=flat-square" alt="Versión 1.0.0"></a>
 <img src="https://img.shields.io/badge/IA-Claude%20Sonnet%20%2B%20Haiku-D97757?style=flat-square" alt="Claude Sonnet + Haiku">
@@ -47,7 +47,7 @@ negocios de Latinoamérica.
 Dentro de una sesión de Claude Code:
 
 ```
-/plugin install secretaria --marketplace angelbenitzz8-ux/secretaria
+/plugin install secretaria --marketplace angel11b/secretaria
 ```
 
 Después escribe algo como:
