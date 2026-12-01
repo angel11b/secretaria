@@ -1,7 +1,7 @@
 {
   "name": "secretaria",
   "displayName": "Secretaria virtual",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Secretaria virtual en blanco que se adapta a cualquier negocio: pregunta para qué la quieren, entrevista al dueño y se configura sola (personalidad, agentes y conectores). Herramienta de Angel · Adsmastery.",
   "author": { "name": "Angel · Adsmastery" },
   "keywords": ["secretaria", "asistente", "negocio", "presupuestos", "excel", "whatsapp", "agenda"]

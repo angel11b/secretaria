@@ -1,5 +1,9 @@
 # Cambios
 
+## 1.0.1 · 2026-12-01
+- README nuevo con portada (hero) y diagrama de los 6 pasos en `docs/assets/`, badges, navegación, tabla de ayudantes con su modelo, costos, FAQ y créditos.
+- El perfil del ejemplo `panaderia-la-espiga` pasó al formato actual (género, trato con clientes, firma, ganancia, reglas fijas tal cual) y vuelve a pasar `validar_perfil.py`.
+
 ## 1.0.0 · 2026-11-03
 - Modelos por ayudante: Haiku para lectura y orden (agenda, pendientes, seguimiento, inventario, investigación), Sonnet para números y textos a clientes.
 - Primera versión pública.
