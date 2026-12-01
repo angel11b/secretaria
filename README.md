@@ -1,5 +1,5 @@
 <p align="center">
-<img src="docs/assets/hero.png" alt="Tu Secretaria — una skill para Claude que se adapta a tu negocio en 5 minutos" width="820">
+<img src="docs/assets/hero.png" alt="Tu Secretaria — robot secretario con gafas al teclado; skill para Claude que se adapta a tu negocio en 5 minutos" width="820">
 </p>
 
 <p align="center">
