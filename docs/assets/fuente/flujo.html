@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--rosa:#ff4fa3;--lima:#d8ff5a;--crema:#fff6dc;--bg:#0c0a0e;--card:#141116;--line:rgba(255,246,220,.14)}
+  html,body{margin:0;background:var(--bg)}
+  .b{position:relative;width:1280px;height:520px;background:var(--bg);color:var(--crema);font-family:Poppins,sans-serif;overflow:hidden}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,246,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,246,220,.045) 1px,transparent 1px);background-size:36px 36px}
+  .top{position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--rosa),var(--lima))}
+  .kicker{position:absolute;left:64px;top:46px;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--lima)}
+  h2{position:absolute;left:64px;top:68px;margin:0;font-size:40px;font-weight:900;letter-spacing:-.035em}
+  h2 span{color:var(--rosa)}
+  .sub{position:absolute;left:64px;top:126px;font-size:17px;color:rgba(255,246,220,.7)}
+  .steps{position:absolute;left:64px;right:64px;top:184px;display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .s{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px 16px;min-height:200px}
+  .n{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:13px;color:var(--rosa);letter-spacing:.14em;margin-bottom:10px}
+  .t{font-weight:900;font-size:17px;letter-spacing:-.02em;margin-bottom:8px;line-height:1.15}
+  .d{font-size:13px;line-height:1.4;color:rgba(255,246,220,.72)}
+  .s:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;width:8px;height:8px;border-top:2px solid var(--lima);border-right:2px solid var(--lima);transform:translateY(-50%) rotate(45deg)}
+  .tag{position:absolute;left:64px;bottom:40px;display:flex;gap:10px}
+  .tag span{border:1px solid var(--line);border-radius:6px;padding:7px 12px;font-family:"JetBrains Mono",monospace;font-size:12.5px;color:rgba(255,246,220,.8)}
+  .tag span.l{border-color:rgba(216,255,90,.5);color:var(--lima)}
+  .tag span.p{border-color:var(--rosa);color:var(--rosa)}
+  .firma{position:absolute;right:64px;bottom:44px;font-family:"JetBrains Mono",monospace;font-size:13px;color:rgba(255,246,220,.7)}
+  .firma b{color:var(--rosa);font-weight:600}
+</style></head><body>
+<div class="b"><div class="grid"></div><div class="top"></div>
+  <div class="kicker">Cómo funciona</div>
+  <h2>Así se <span>configura sola</span></h2>
+  <div class="sub">Una pregunta por mensaje. Nada se guarda sin tu «sí». La entrega termina con una sola pregunta.</div>
+  <div class="steps">
+    <div class="s"><div class="n">PASO 1</div><div class="t">Elige para qué</div><div class="d">Menú de 13 opciones en 4 grupos: WhatsApp, correo, presupuestos, Excel, agenda, clientes…</div></div>
+    <div class="s"><div class="n">PASO 2</div><div class="t">Entrevista corta</div><div class="d">Solo lo que necesitan las opciones que marcaste. Un dato por pregunta.</div></div>
+    <div class="s"><div class="n">PASO 3</div><div class="t">Perfil para aprobar</div><div class="d">Te muestra todo en palabras simples y espera tu «¿Lo guardo así?».</div></div>
+    <div class="s"><div class="n">PASO 4</div><div class="t">Ayudantes a medida</div><div class="d">Genera solo los que usas, con el caso real de tu negocio y las 7 reglas fijas.</div></div>
+    <div class="s"><div class="n">PASO 5</div><div class="t">Prueba real</div><div class="d">Resuelve tu caso del día: un presupuesto, un Excel, un aviso. Cifras recalculadas.</div></div>
+    <div class="s"><div class="n">PASO 6</div><div class="t">Entrega honesta</div><div class="d">Qué quedó, qué falta conectar, qué no pudo comprobar. Una sola pregunta al final.</div></div>
+  </div>
+  <div class="tag"><span class="l">Haiku · leer y ordenar</span><span class="l">Sonnet · números y textos</span><span class="p">7 reglas que no se pueden quitar</span></div>
+  <div class="firma">Angel · <b>Adsmastery</b></div>
+</div>
+</body></html>

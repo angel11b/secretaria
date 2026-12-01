@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--rosa:#ff4fa3;--lima:#d8ff5a;--crema:#fff6dc;--bg:#0c0a0e;--card:#141116;--line:rgba(255,246,220,.14)}
+  html,body{margin:0;background:var(--bg)}
+  .b{position:relative;width:1280px;height:640px;background:var(--bg);color:var(--crema);font-family:Poppins,sans-serif;overflow:hidden}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,246,220,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,246,220,.045) 1px,transparent 1px);background-size:36px 36px}
+  .top{position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--rosa),var(--lima))}
+  .glow{position:absolute;left:-200px;top:-200px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,79,163,.18),transparent 60%)}
+  .glow2{position:absolute;right:-250px;bottom:-250px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(216,255,90,.10),transparent 60%)}
+  .nav{position:absolute;left:64px;right:64px;top:50px;display:flex;justify-content:space-between;align-items:center;font-family:"JetBrains Mono",monospace;font-size:15px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,246,220,.75)}
+  .logo{display:flex;align-items:center;gap:12px;color:var(--crema)}
+  .logo .ic{width:32px;height:32px;border:2px solid var(--rosa);border-radius:8px;display:flex;align-items:center;justify-content:center;color:var(--rosa);font-weight:600;font-size:14px}
+  .nav b{color:var(--lima);font-weight:600}
+  h1{position:absolute;left:64px;top:118px;margin:0;font-weight:900;font-size:88px;line-height:.95;letter-spacing:-.045em}
+  .under{position:absolute;left:64px;top:300px;width:300px;height:7px;background:var(--rosa);border-radius:4px;transform:rotate(-1.2deg)}
+  p.lead{position:absolute;left:64px;top:328px;margin:0;width:400px;font-size:22px;line-height:1.4;color:rgba(255,246,220,.78)}
+  p.lead b{color:var(--crema);font-weight:600}
+  .badges{position:absolute;left:64px;top:498px;display:flex;gap:10px}
+  .bd{border:1px solid var(--line);border-radius:6px;padding:8px 14px;font-family:"JetBrains Mono",monospace;font-size:14px;color:rgba(255,246,220,.8)}
+  .bd.p{border-color:var(--rosa);color:var(--rosa);font-weight:600}
+  .bd.l{border-color:rgba(216,255,90,.5);color:var(--lima)}
+  .foot{position:absolute;left:64px;right:64px;bottom:44px;display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:15px;color:rgba(255,246,220,.7)}
+  .foot b{color:var(--rosa);font-weight:600}
+  /* ilustración */
+  .ilu{position:absolute;left:536px;top:156px;width:258px}
+  /* chat */
+  .chat{position:absolute;right:64px;top:124px;width:400px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden}
+  .chat .h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .av{width:30px;height:30px;border-radius:50%;background:var(--rosa);color:#0c0a0e;font-weight:900;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .nm{font-weight:600;font-size:15px}.st{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:var(--lima);margin-left:8px}
+  .body{padding:14px 16px}
+  .m{background:#1e1a21;border-radius:10px;padding:10px 13px;font-size:14.5px;line-height:1.4;margin-bottom:10px}
+  .m.u{background:var(--rosa);color:#0c0a0e;font-weight:600;margin-left:60px}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:10px}
+  .o{border:1px solid var(--line);border-radius:7px;padding:7px 10px;font-size:12.5px;color:rgba(255,246,220,.85)}
+  .o.on{border-color:var(--lima);color:var(--lima)}
+  .term{position:absolute;right:64px;top:50px;width:400px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.12em;color:rgba(255,246,220,.5);display:none}
+  .lbl{position:absolute;right:64px;width:400px;top:452px;display:flex;align-items:center;gap:12px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.16em;color:rgba(255,246,220,.5)}
+  .lbl::before,.lbl::after{content:"";flex:1;height:1px;background:var(--line)}
+  .cmd{position:absolute;right:64px;top:480px;width:400px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.7}
+  .cmd .d{color:var(--lima)}.cmd .c{color:rgba(255,246,220,.9)}
+  .cur{display:inline-block;width:8px;height:16px;background:var(--lima);vertical-align:-2px;margin-left:4px}
+</style></head><body>
+<div class="b">
+  <div class="grid"></div><div class="glow"></div><div class="glow2"></div><div class="top"></div>
+  <div class="nav">
+    <div class="logo"><div class="ic">S</div>Secretaria</div>
+    <div>Skill para Claude · MIT · <b>Hecha en Perú</b></div>
+  </div>
+  <h1>Tu<br>Secretaria</h1>
+  <div class="under"></div>
+  <p class="lead">Se adapta a tu negocio en 5 minutos. Te entrevista y se configura sola. <b>Nunca envía, paga ni borra sin tu «sí».</b></p>
+  <div class="badges"><div class="bd p">★ v1.0</div><div class="bd">Licencia MIT</div><div class="bd">Español</div><div class="bd l">Claude Sonnet + Haiku</div></div>
+
+  <!-- escritorio -->
+  <svg class="ilu" viewBox="0 0 280 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3242"/><stop offset="1" stop-color="#2c2533"/></linearGradient>
+      <linearGradient id="dFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#211c27"/><stop offset="1" stop-color="#16121a"/></linearGradient>
+      <linearGradient id="mon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2430"/><stop offset="1" stop-color="#1c1820"/></linearGradient>
+      <linearGradient id="mug" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ff8a"/><stop offset="1" stop-color="#c4ec3c"/></linearGradient>
+      <linearGradient id="pot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6fb5"/><stop offset="1" stop-color="#e2338a"/></linearGradient>
+      <filter id="ds" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#000" flood-opacity=".5"/></filter>
+    </defs>
+
+    <!-- planta -->
+    <g filter="url(#ds)">
+      <path d="M36 196 C26 176 30 160 40 150 C42 166 44 180 40 196 Z" fill="#b8e23a"/>
+      <path d="M40 196 C46 170 58 160 70 158 C64 174 56 188 44 198 Z" fill="#d8ff5a"/>
+      <path d="M38 198 C20 188 12 176 12 164 C26 170 34 182 40 196 Z" fill="#c4ec3c"/>
+      <path d="M26 196 H56 L52 230 Q51 236 45 236 H37 Q31 236 30 230 Z" fill="url(#pot)"/>
+      <rect x="24" y="194" width="34" height="7" rx="3" fill="#ff8cc4"/>
+    </g>
+
+    <!-- monitor -->
+    <g filter="url(#ds)">
+      <rect x="128" y="196" width="24" height="22" fill="#2a2430"/>
+      <path d="M110 224 Q110 218 116 218 H164 Q170 218 170 224 V228 H110 Z" fill="#3a3242"/>
+      <rect x="62" y="74" width="156" height="124" rx="12" fill="url(#mon)" stroke="rgba(255,246,220,.22)" stroke-width="1.5"/>
+      <rect x="70" y="82" width="140" height="104" rx="6" fill="#0f0d12"/>
+      <!-- barra de ventana -->
+      <circle cx="79" cy="91" r="2.6" fill="#ff4fa3"/><circle cx="87" cy="91" r="2.6" fill="#d8ff5a"/><circle cx="95" cy="91" r="2.6" fill="rgba(255,246,220,.35)"/>
+      <rect x="140" y="88" width="62" height="6" rx="3" fill="#1f1a24"/>
+      <!-- título -->
+      <text x="78" y="111" font-family="Poppins, sans-serif" font-weight="900" font-size="11" fill="#fff6dc" letter-spacing="-.3">Pendientes de hoy</text>
+      <!-- filas -->
+      <rect x="78" y="120" width="11" height="11" rx="3" fill="#d8ff5a"/>
+      <path d="M80.5 125.5 l2.5 2.5 l4.5 -5" stroke="#0f0d12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="95" y="123" width="70" height="5" rx="2.5" fill="rgba(255,246,220,.45)"/>
+      <rect x="78" y="138" width="11" height="11" rx="3" fill="#d8ff5a"/>
+      <path d="M80.5 143.5 l2.5 2.5 l4.5 -5" stroke="#0f0d12" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="95" y="141" width="56" height="5" rx="2.5" fill="rgba(255,246,220,.45)"/>
+      <rect x="78" y="156" width="11" height="11" rx="3" stroke="#ff4fa3" stroke-width="1.6"/>
+      <rect x="95" y="159" width="80" height="5" rx="2.5" fill="rgba(255,246,220,.45)"/>
+      <rect x="168" y="168" width="36" height="12" rx="6" fill="#ff4fa3"/>
+      <text x="186" y="177" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="7" fill="#0c0a0e">Aprobar</text>
+      <!-- nota pegada -->
+      <rect x="196" y="66" width="30" height="28" rx="2" fill="#d8ff5a" transform="rotate(8 211 80)"/>
+      <path d="M201 76 h18 M201 82 h12" stroke="rgba(12,10,14,.45)" stroke-width="2" stroke-linecap="round" transform="rotate(8 211 80)"/>
+    </g>
+
+    <!-- mesa -->
+    <rect x="4" y="232" width="272" height="10" rx="3" fill="url(#dTop)"/>
+    <rect x="4" y="232" width="272" height="1.5" fill="rgba(255,246,220,.35)"/>
+    <rect x="4" y="242" width="272" height="16" rx="2" fill="url(#dFront)"/>
+    <rect x="18" y="258" width="10" height="56" rx="2" fill="#16121a"/>
+    <rect x="252" y="258" width="10" height="56" rx="2" fill="#16121a"/>
+    <rect x="200" y="258" width="52" height="34" rx="3" fill="#1c1820" stroke="rgba(255,246,220,.12)"/>
+    <rect x="218" y="273" width="16" height="3" rx="1.5" fill="rgba(255,246,220,.35)"/>
+
+    <!-- teclado (sobre la mesa) -->
+    <g filter="url(#ds)">
+      <path d="M76 213 H204 L210 231 H70 Z" fill="#26212c" stroke="rgba(255,246,220,.28)" stroke-width="1.2" stroke-linejoin="round"/>
+    </g>
+    <g fill="rgba(255,246,220,.62)"><rect x="80.0" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="90.6" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="101.2" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="111.8" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="122.4" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="133.0" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="143.6" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="154.2" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="164.8" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="175.4" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="186.0" y="216.5" width="8.5" height="3.2" rx="1"/><rect x="83.0" y="221" width="8.5" height="3.2" rx="1"/><rect x="93.6" y="221" width="8.5" height="3.2" rx="1"/><rect x="104.2" y="221" width="8.5" height="3.2" rx="1"/><rect x="114.8" y="221" width="8.5" height="3.2" rx="1"/><rect x="125.4" y="221" width="8.5" height="3.2" rx="1"/><rect x="136.0" y="221" width="8.5" height="3.2" rx="1"/><rect x="146.6" y="221" width="8.5" height="3.2" rx="1"/><rect x="157.2" y="221" width="8.5" height="3.2" rx="1"/><rect x="167.8" y="221" width="8.5" height="3.2" rx="1"/><rect x="178.4" y="221" width="8.5" height="3.2" rx="1"/><rect x="189.0" y="221" width="8.5" height="3.2" rx="1"/><rect x="86.0" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="96.6" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="107.2" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="117.8" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="128.4" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="139.0" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="149.6" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="160.2" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="170.8" y="225.5" width="8.5" height="3.2" rx="1"/><rect x="181.4" y="225.5" width="8.5" height="3.2" rx="1"/></g>
+
+    <!-- mouse -->
+    <g filter="url(#ds)">
+      <ellipse cx="232" cy="224" rx="9" ry="7" fill="#fff6dc"/>
+      <path d="M232 217 V222" stroke="#c9c0ad" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+
+    <!-- taza -->
+    <g filter="url(#ds)">
+      <path d="M244 192 H268 V222 Q268 230 260 230 H252 Q244 230 244 222 Z" fill="url(#mug)"/>
+      <path d="M268 200 h4 a6 6 0 0 1 0 12 h-4" stroke="#c4ec3c" stroke-width="3.5" fill="none"/>
+      <ellipse cx="256" cy="192" rx="12" ry="3" fill="#2b1b2e"/>
+      <path d="M250 184 q4 -7 0 -12 M260 184 q4 -7 0 -12" stroke="rgba(255,246,220,.5)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    </g>
+
+  </svg>
+
+  <div class="chat">
+    <div class="h"><div class="av">S</div><div class="nm">Secretaria</div><div class="st">EN LÍNEA</div></div>
+    <div class="body">
+      <div class="m">Hola. ¿Para qué quieres a tu secretaria?</div>
+      <div class="opts"><div class="o on">WhatsApp del negocio</div><div class="o">Correo</div><div class="o on">Presupuestos</div><div class="o">Excel y hojas</div><div class="o on">Seguimiento de clientes</div><div class="o">Otra cosa: cuéntame</div></div>
+      <div class="m u">Lo más urgente: los presupuestos.</div>
+    </div>
+  </div>
+  <div class="lbl">5 minutos después</div>
+  <div class="cmd"><span class="d">$</span> <span class="c">/plugin install secretaria --marketplace angelbenitzz8-ux/secretaria</span><span class="cur"></span></div>
+
+  <div class="foot"><div>github.com/angelbenitzz8-ux/secretaria</div><div>Hecha por <b>Angel · Adsmastery</b></div></div>
+</div>
+</body></html>
