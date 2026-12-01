@@ -1,8 +1,20 @@
 {
   "name": "secretaria",
   "displayName": "Secretaria virtual",
-  "version": "1.0.1",
-  "description": "Secretaria virtual en blanco que se adapta a cualquier negocio: pregunta para qué la quieren, entrevista al dueño y se configura sola (personalidad, agentes y conectores). Herramienta de Angel · Adsmastery.",
-  "author": { "name": "Angel · Adsmastery" },
-  "keywords": ["secretaria", "asistente", "negocio", "presupuestos", "excel", "whatsapp", "agenda"]
+  "version": "1.1.0",
+  "description": "Secretaria virtual en blanco que se adapta a cualquier negocio: entrevista al dueño y se configura sola (perfil, ayudantes por negocio, prueba con caso real). Trae 3 agentes de revisión independiente y un hook de seguridad que pide confirmación antes de enviar, publicar, pagar o borrar, protege los archivos originales, impide guardar claves y valida el perfil cada vez que se guarda. Herramienta de Angel · Adsmastery.",
+  "author": {
+    "name": "Angel · Adsmastery"
+  },
+  "keywords": [
+    "agenda",
+    "asistente",
+    "asistente virtual",
+    "excel",
+    "marca blanca",
+    "negocio",
+    "presupuestos",
+    "secretaria",
+    "whatsapp"
+  ]
 }

@@ -1,5 +1,11 @@
 # Cambios
 
+## 1.1.0 · 2026-12-01
+- 3 agentes de revisión independiente en `agents/`: `revisor-entregable`, `auditor-borradores-terceros` y `validador-perfil`.
+- Hook de seguridad en `hooks/`: pide confirmación antes de enviar, publicar, pagar, borrar o invitar por una herramienta conectada; pregunta antes de modificar un original; bloquea escribir claves en archivos; valida `perfil-negocio.md` al guardarlo. Probado con 9 casos (lectura, borrador, envío, clave, original existente, borrado en originales, perfil válido y alterado).
+- SKILL.md: sección «Dentro del plugin».
+- README: portada y sección de agentes y hook.
+
 ## 1.0.1 · 2026-12-01
 - README nuevo con portada (hero) y diagrama de los 6 pasos en `docs/assets/`, badges, navegación, tabla de ayudantes con su modelo, costos, FAQ y créditos.
 - El perfil del ejemplo `panaderia-la-espiga` pasó al formato actual (género, trato con clientes, firma, ganancia, reglas fijas tal cual) y vuelve a pasar `validar_perfil.py`.

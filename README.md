@@ -5,7 +5,7 @@
 <p align="center">
 <a href="https://github.com/angelbenitzz8-ux/secretaria"><img src="https://img.shields.io/github/stars/angelbenitzz8-ux/secretaria?style=flat-square&color=ff4fa3" alt="Estrellas"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-MIT-blue?style=flat-square" alt="Licencia MIT"></a>
-<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versi%C3%B3n-1.0.1-d8ff5a?style=flat-square" alt="Versión 1.0.0"></a>
+<a href="CHANGELOG.md"><img src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-d8ff5a?style=flat-square" alt="Versión 1.0.0"></a>
 <img src="https://img.shields.io/badge/IA-Claude%20Sonnet%20%2B%20Haiku-D97757?style=flat-square" alt="Claude Sonnet + Haiku">
 <img src="https://img.shields.io/badge/idioma-espa%C3%B1ol-ff4fa3?style=flat-square" alt="Español">
 </p>
@@ -153,6 +153,27 @@ textos a clientes corren con **Sonnet**. Se cambia en la línea `model:` de cada
 
 ---
 
+## Qué trae el plugin además de la skill
+
+**3 agentes de revisión independiente.** Quien prepara no se aprueba: cada uno entra sin historial.
+
+| Agente | Cuándo entra | Qué hace |
+|---|---|---|
+| `revisor-entregable` | Antes de decir «listo» | Recalcula totales, abre la copia, la compara con el original y marca datos inventados |
+| `auditor-borradores-terceros` | Antes de darte un texto para un cliente o proveedor | Tacha promesas, políticas o datos que tú no dijiste; revisa el trato (tú/usted) |
+| `validador-perfil` | Antes de mostrarte el perfil | Revisa en silencio que no falte nada y que las reglas fijas estén intactas |
+
+**Un hook de seguridad** (una red debajo de las reglas):
+
+- Antes de **enviar, publicar, pagar, borrar o invitar** por una herramienta conectada, te pide confirmación. Leer y preparar borradores pasan sin interrupción.
+- Antes de **modificar un archivo original** que subiste, te pregunta.
+- **Bloquea** escribir claves, tokens o contraseñas en un archivo.
+- Cada vez que se guarda `perfil-negocio.md`, lo **valida** y frena si algo no cuadra.
+
+Mientras el plugin esté instalado, el hook vigila cualquier herramienta conectada, no solo a la secretaria. Si no hay Python en la computadora, no interviene y avisa.
+
+---
+
 ## Lo que nunca hace
 
 Siete reglas que viajan dentro del perfil y de cada ayudante. El dueño puede cambiar el
@@ -226,6 +247,8 @@ skills/secretaria/       la skill
   reference/             entrevista, perfil, reglas fijas, personalidad, conectores, WhatsApp, errores comunes
   assets/agentes/        11 plantillas de ayudantes
   scripts/               validar_perfil.py · generar_agentes.py
+agents/                  3 revisores independientes (entregable, borradores, perfil)
+hooks/                   guardia de seguridad (confirmar, proteger originales, bloquear claves)
 docs/                    cómo funciona por dentro (con diagrama) y las imágenes
 ejemplos/                una corrida completa real
 CHANGELOG.md             qué cambió en cada versión y cómo se probó
@@ -257,10 +280,11 @@ El detalle está en [`CHANGELOG.md`](CHANGELOG.md).
 No. Respondes preguntas sobre tu negocio. La skill se encarga del resto.
 
 **¿Por qué sale una advertencia al instalarla?**
-Claude avisa con cualquier skill que incluya código. Esta trae dos scripts: uno **lee** el
-perfil y dice si falta un dato; el otro **lee** el perfil y las plantillas y **escribe** los
-ayudantes en `.claude/agents/`. Ninguno se conecta a internet, borra archivos ni pide claves.
-Puedes leerlos antes de instalar.
+Claude avisa con cualquier plugin que incluya código. Este trae dos scripts y un hook: un
+script **lee** el perfil y dice si falta un dato; el otro **lee** el perfil y las plantillas y
+**escribe** los ayudantes en `.claude/agents/`; el hook (`hooks/guardia_secretaria.py`) solo
+**mira** cada acción antes de que ocurra y te pregunta si va a enviar, pagar, borrar o tocar
+un original. Ninguno se conecta a internet ni pide claves. Puedes leerlos antes de instalar.
 
 **¿Y si no sabe algo?**
 Lo marca «por confirmar» y te lo pregunta. Nunca inventa un precio ni una fecha.

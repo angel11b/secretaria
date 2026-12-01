@@ -1,0 +1,17 @@
+{
+  "description": "Hook de Secretaria: (a) antes de una herramienta conectada que envíe, publique, pague, borre o invite a terceros, pide confirmación a la persona (regla R1/R5); (b) antes de escribir sobre un archivo original subido por la persona, pide confirmación (R6); (c) bloquea escribir claves o contraseñas en archivos (R4); (d) tras guardar perfil-negocio.md corre el validador del perfil y devuelve los errores. Las lecturas y borradores pasan sin interrupción.",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*|Write|Edit|MultiEdit|Bash",
+        "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\"", "timeout": 15 } ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [ { "type": "command", "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks/run-hook.sh\"", "timeout": 20 } ]
+      }
+    ]
+  }
+}
